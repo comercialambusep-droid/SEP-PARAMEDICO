@@ -1,9 +1,9 @@
 {
   "name": "App Paramédicos",
   "short_name": "Paramédicos",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "id": "/sep-paramedico/",
+ "start_url": "/sep-paramedico/",
+ "scope": "/sep-paramedico/",
   "display": "standalone",
   "background_color": "#0b5cad",
   "theme_color": "#0b5cad",
