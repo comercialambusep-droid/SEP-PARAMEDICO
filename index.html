@@ -3,160 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b5cad">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>App Paramédicos</title>
+<meta name="theme-color" content="#1AA386">
+<title>Ambulancias SEP</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
-</script>
 <style>
-body{font-family:Arial;margin:0;background:#eef2f7;padding:12px}
-.top{background:#0b5cad;color:white;padding:15px;border-radius:12px;text-align:center;margin-bottom:12px}
-.top h1{margin:0;font-size:22px}
-.top p{margin:5px 0 0 0;opacity:0.9;font-size:13px}
-.logo{font-size:45px}
-.box{background:white;padding:15px;border-radius:12px;margin-bottom:12px}
-.card{background:white;border-radius:15px;padding:18px;margin:12px 0;text-align:left}
-.card h2{margin:0 0 5px 0;color:#0b5cad}
-.card p{color:#666;margin:0 0 12px 0}
-input,select{padding:10px;margin:5px 0;width:95%;box-sizing:border-box}
-button{padding:13px;border:none;border-radius:10px;width:100%;font-weight:bold;font-size:16px;cursor:pointer}
-.btn-gasto{background:#e67e22;color:white}
-.btn-inv{background:#1a9e4b;color:white}
-.btn-azul{background:#0b5cad;color:white}
-.btn-gris{background:#333;color:white}
-.btn-volver{background:#333;color:white;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;background:white;font-size:13px}
-th,td{border:1px solid #ddd;padding:6px;text-align:center}
-input.cant{width:70px;padding:7px;text-align:center}
-select.estado{width:110px;padding:7px}
-.ok{background:#c8f7c5}.falta{background:#ffb3b3}.regular{background:#fff3a6}.sobra{background:#ffe6a6}
-.resumen{background:#fff3cd;padding:12px;border-radius:8px;font-weight:bold;text-align:center}
-h2.seccion{background:#0b5cad;color:white;padding:8px;border-radius:8px;font-size:15px}
-.oculto{display:none}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f2f5f7;color:#222}
+.top{background:linear-gradient(135deg,#1AA386 0%,#24408E 100%);color:#fff;padding:22px 16px 18px;text-align:center;border-bottom:5px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.top .logo{font-size:42px;line-height:1}
+.top h1{margin:6px 0 2px;font-size:26px;letter-spacing:.5px;line-height:1.1}
+.top p{margin:0;font-size:11px;letter-spacing:1.5px;opacity:.95;font-weight:700}
+.top small{display:block;margin-top:8px;font-size:12px;background:rgba(255,255,255,.22);padding:6px 10px;border-radius:20px}
+.tabs{display:flex;gap:8px;padding:12px;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tab{flex:1;border:0;padding:11px 4px;border-radius:12px;background:#eef2f5;font-weight:800;font-size:13px;cursor:pointer}
+.tab.active{background:#24408E;color:#fff}
+.wrap{padding:12px;max-width:520px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);border-top:4px solid #1AA386}
+.card h2{margin:0 0 12px;font-size:17px;color:#24408E}
+label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px;color:#444}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #dce3e8;border-radius:10px;font-size:15px;background:#fbfcfd}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1AA386}
+.btn{width:100%;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;color:#fff;margin-top:12px}
+.btn-gasto{background:#1AA386}
+.btn-inv{background:#24408E}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi div{background:#f7fafc;border-radius:12px;padding:12px;text-align:center;border:1px solid #e8eef2}
+.kpi b{display:block;font-size:20px;color:#24408E}
+.kpi span{font-size:11px;color:#666;font-weight:700}
+#msg{position:fixed;left:12px;right:12px;bottom:12px;background:#24408E;color:#fff;padding:12px;border-radius:12px;text-align:center;display:none;z-index:99;font-weight:700}
+.footer{text-align:center;font-size:11px;color:#888;padding:10px}
 </style>
 </head>
 <body>
-<div id="menu">
-<div class="top"><div class="logo">🚑</div><h1>APP PARAMÉDICOS</h1><p>Control de Móviles | Norma 3100</p></div>
-<div class="card"><h2>💸 Registrar un Gasto</h2><p>Lo que gastaste en un servicio, para que bodega lo reponga.</p><button class="btn-gasto" onclick="mostrar('vistaGasto')">➡️ Registrar Gasto</button></div>
-<div class="card"><h2>🚑 Inventario de la Móvil</h2><p>Conteo diario de la móvil antes de salir a turno.</p><button class="btn-inv" onclick="mostrar('vistaInventario')">➡️ Hacer Inventario</button></div>
-<p style="text-align:center;font-size:12px;color:#888">Versión 1.0 - Tu Empresa</p>
+<div class="top">
+<div class="logo">🚑</div>
+<h1>AMBULANCIAS SEP</h1>
+<p>SERVICIO DE EMERGENCIA PREHOSPITALARIA</p>
+<small>Control de Gastos • Inventario • Turnos</small>
 </div>
-<div id="vistaGasto" class="oculto">
-<button class="btn-volver" onclick="mostrar('menu')">⬅️ Volver al Menú</button>
-<div class="top"><h1>🚑 REGISTRAR GASTO</h1></div>
-<div class="box">
-<label>Móvil</label><br><select id="gasto-movil"><option>MOVIL 13</option><option>MOVIL 37</option><option>MOVIL O2</option></select><br>
-<label>Nombre Paramédico</label><br><input id="gasto-paramedico" placeholder="Tu nombre"><br>
-<label>Número de Bitácora</label><br><input id="gasto-bitacora" placeholder="Ej: 12345"><br>
-<label>Artículo gastado</label><br><input id="gasto-articulo" placeholder="Ej: Guantes"><br>
-<label>Cantidad</label><br><input id="gasto-cantidad" type="number" value="1"><br><br>
-<button class="btn-azul" onclick="enviarGasto()">✅ Registrar Gasto</button>
-<p id="msgGasto" style="text-align:center;font-weight:bold"></p>
+<div class="tabs">
+<button class="tab active" onclick="show('resumen',this)">Resumen</button>
+<button class="tab" onclick="show('gasto',this)">💸 Gasto</button>
+<button class="tab" onclick="show('inv',this)">📦 Inventario</button>
 </div>
+<div class="wrap">
+<div id="resumen" class="card">
+<h2>📊 Resumen del Día</h2>
+<div class="kpi">
+<div><b id="totalHoy">$0</b><span>GASTOS HOY</span></div>
+<div><b id="totalMes">$0</b><span>GASTOS MES</span></div>
 </div>
-<div id="vistaInventario" class="oculto">
-<button class="btn-volver" onclick="mostrar('menu')">⬅️ Volver al Menú</button>
-<div class="top"><h1>🚑 INVENTARIO MÓVIL DIARIO</h1><p>Por norma - Cuenta lo que tienes y guarda</p></div>
-<div class="box">
-<label>Paramédico</label><br><input id="inv-paramedico" placeholder="Tu nombre"><br>
-<label>Móvil</label><br><select id="inv-movil"><option>MOVIL 13</option><option>MOVIL 37</option><option>MOVIL O2</option></select><br>
-<label>Turno</label><br><select id="inv-turno"><option>Diurno</option><option>Nocturno</option></select><br>
-<label>Temperatura °C</label><br><input id="inv-temp" placeholder="Ej: 22"><br>
-<label>Humedad %</label><br><input id="inv-hum" placeholder="Ej: 60"><br>
-<label>Novedades / Observaciones</label><br><input id="inv-novedades" placeholder="Si algo no cumple, escríbelo aquí">
+<button class="btn btn-inv" onclick="cargarResumen()">🔄 Actualizar Resumen</button>
 </div>
-<div class="box resumen" id="resumen">🔄 Cuenta los artículos abajo</div>
-<div id="listas"></div>
-<div class="box"><button class="btn-inv" onclick="guardarInventario()">✅ GUARDAR INVENTARIO DIARIO</button><p id="msgInv" style="text-align:center;font-weight:bold"></p></div>
+<div id="gasto" class="card" style="display:none">
+<h2>💸 Registrar Gasto</h2>
+<label>Nombre del Paramédico</label>
+<input id="g_nombre" placeholder="Ej: Carlos Garcia">
+<label>Cédula</label>
+<input id="g_cedula" placeholder="Cédula">
+<label>Unidad / Ambulancia</label>
+<select id="g_unidad"><option>SEP-01</option><option>SEP-02</option><option>SEP-03</option><option>SEP-04</option><option>Otra</option></select>
+<label>Concepto</label>
+<select id="g_concepto"><option>Combustible</option><option>Alimentación</option><option>Peaje</option><option>Parqueadero</option><option>Medicamentos / Insumos</option><option>Mantenimiento</option><option>Otro</option></select>
+<label>Valor $</label>
+<input id="g_valor" type="number" placeholder="Ej: 50000">
+<label>Detalle / Observación</label>
+<textarea id="g_detalle" rows="2" placeholder="Ej: Tanqueo en Candelaria..."></textarea>
+<button class="btn btn-gasto" onclick="guardarGasto()">✅ GUARDAR GASTO</button>
 </div>
+<div id="inv" class="card" style="display:none">
+<h2>📦 Inventario</h2>
+<label>Artículo</label>
+<input id="i_articulo" placeholder="Ej: Guantes, Oxígeno...">
+<label>Cantidad</label>
+<input id="i_cantidad" type="number" placeholder="Ej: 10">
+<label>Unidad</label>
+<select id="i_unidad"><option>SEP-01</option><option>SEP-02</option><option>SEP-03</option><option>SEP-04</option><option>Bodega</option></select>
+<label>Acción</label>
+<select id="i_accion"><option value="ENTRADA">⬆️ ENTRADA</option><option value="SALIDA">⬇️ SALIDA / USO</option></select>
+<button class="btn btn-inv" onclick="guardarInventario()">✅ GUARDAR INVENTARIO</button>
+</div>
+<div class="footer">AMBULANCIAS SEP • Candelaria, Valle del Cauca • Hecho con 💚💙 para el equipo</div>
+</div>
+<div id="msg"></div>
 <script>
-const URL_SHEETS="https://script.google.com/macros/s/AKfycbxvPMHq4zNYOIocyPlPFYt-M0P8cUHFSOiRbVR0jDWP_5boleoAFS-qMgB3LksQTMTljg/exec";
-function mostrar(id){
-  ['menu','vistaGasto','vistaInventario'].forEach(x=>document.getElementById(x).classList.add('oculto'));
-  document.getElementById(id).classList.remove('oculto');
-  window.scrollTo(0,0);
+const URL_WEBAPP = "https://script.google.com/macros/s/AKfycbw0F5WBjlrIpUUuL8r7Z5Zw9sxT9zdd9mRheIvdPeSPg7y6bqOzl3Y2jO_RmKKddzQ9qg/exec";
+function show(id,btn){
+document.querySelectorAll('.wrap > .card').forEach(c=>c.style.display='none');
+document.getElementById(id).style.display='block';
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+btn.classList.add('active');
 }
-async function enviarGasto(){
-  let d={action:"gastoMovil", fecha:new Date().toISOString().slice(0,10), paramedico:document.getElementById('gasto-paramedico').value, movil:document.getElementById('gasto-movil').value, paciente:document.getElementById('gasto-bitacora').value, bitacora:document.getElementById('gasto-bitacora').value, articulo:document.getElementById('gasto-articulo').value, cantidad:parseInt(document.getElementById('gasto-cantidad').value), bodega:document.getElementById('gasto-movil').value};
-  if(!d.paramedico||!d.articulo||!d.cantidad){alert('Falta nombre, artículo o cantidad'); return;}
-  document.getElementById('msgGasto').innerText="⏳ Enviando...";
-  await fetch(URL_SHEETS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
-  document.getElementById('msgGasto').innerText="✅ Gasto guardado";
-  document.getElementById('gasto-articulo').value=""; document.getElementById('gasto-bitacora').value="";
-}
-const DATA=[
-{c:"EQUIPOS BIOMÉDICOS",tipo:"numero",items:[["ASPIRADOR DE SECRECIONES",1],["CILINDRO DE OXIGENO BASE",1],["CILINDRO DE OXIGENO PORTATIL",1],["FLUJO-MANOMETRO PORTATIL",1],["MANOMETRO / FLUJOMETRO BASE O DE PARED",1],["MONITOR MULTIPARAMETROS",1],["BRAZALETE DE UNA VIA ADULTO",1],["BRAZALETE DE UNA VIA PEDIATRICO",1],["SENSOR DE SPO2",1],["CABLES DE ECG",1],["ELECTRODOS",10],["FONENDOSCOPIO ADULTO",1],["TENSIOMETRO ADULTO",1],["FONENDOSCOPIO PEDIATRICO",1],["TENSIOMETRO PEDIATRICO",1],["DEA (Desfibrilador Externo Automatico)",1],["PARCHES PARA DEA ADULTO / PEDIATRICO",1],["TERMOHIGROMETRO",1],["TERMOMETRO DIGITAL",1],["GLUCOMETRO",1]]},
-{c:"RESPIRATORIO",tipo:"numero",items:[["BVM ADULTO",1],["BVM PEDIATRICO",1],["CANULA PUNTA NASAL ADULTA",2],["CANULA PUNTA NASAL PEDIATRICA",1],["MASCARILLA CON RESERVORIO ADULTO",2],["MASCARILLA CON RESERVORIO PEDIATRICA",1],["MASCARILLA SIMPLE ADULTA",2],["MASCARILLA SIMPLE PEDIATRICA",1],["CANULAS DE GUEDEL #0 A LA #5",6],["MASCARA LARINGEA ADULTO",1],["MASCARA LARINGEA PEDIATRICA",1],["MANGUERA PARA ASPIRADOR",1],["SONDA DE ASPIRAR ADULTA",2],["SONDA DE ASPIRAR PEDIATRICA",1],["CANULA DE GUEDEL #4",1],["CANULA DE GUEDEL #5",1],["CANULA DE GUEDEL #0",1],["CANULA DE GUEDEL #1",1],["CANULA DE GUEDEL #2",1],["CANULA DE GUEDEL #3",1]]},
-{c:"INSUMOS CIRCULATORIOS",tipo:"numero",items:[["CATETER VENOSO #18",2],["CATETER VENOSO #24",2],["EQUIPO MACROGOTEO",2],["EQUIPO MICROGOTEO",1],["JERINGA 5CC",2],["JERINGA 50CC",1]]},
-{c:"QUIRURGICOS",tipo:"numero",items:[["CAJA DE GUANTES DESECHABLES",2],["CAJA DE TAPABOCAS",1],["TAPABOCAS DE ALTA EFICIENCIA",2],["APOSITO GASA Y ALGODÓN",2],["COMPRESA PAQUETE X 5 UND",1],["APOSITO GASAS ESTERILES PRECORTADA",5],["ESPARADRAPO",1],["MICROPORE",1],["VENDAS ELASTICAS",5],["GANCHOS DE CORDON UMBILICAL",2],["MANTA TERMICA",1],["SABANAS DE CAMILLA",5],["FORRO PROTECTOR DE CAMILLA",1]]},
-{c:"MEDICAMENTOS",tipo:"numero",items:[["CLORURO DE SODIO POR 500CC",2],["LACTATO DE RINGER POR 500CC",1],["DEXTROSA 5% POR 500CC",1],["ALCOHOL ANTISEPTICO",1],["ALCOHOL ANTIBACTERIAL",1],["JABON QUIRURGICO",1],["OXIGENO CILINDRO BASE PSI",1],["OXIGENO CILINDRO PORTATIL PSI",1]]},
-{c:"OTROS ELEMENTOS",tipo:"numero",items:[["NEVERA PLASTICA",1],["PILAS CONGELADAS",2],["KIT DE DERRAMES",1],["ATOMIZADOR AMONIO CUATERNARIO",1],["POLVO GRANULADO GELIFICANTE",1],["PAQUETE DE SERVILLETAS DE PAPEL",1],["KIT: RECOGEDOR, ESCOBILLA, ESPATULA",1],["CINTA PH",1],["BATAS DESECHABLES",2],["TIJERAS",1],["GUANTES DE NITRILO (2 PARES)",2]]},
-{c:"RESIDUOS",tipo:"numero",items:[["GUARDIAN DE SEGURIDAD ROTULADO",1],["RECIPIENTE ROJO Y NEGRO ROTULADO",1],["BOLSAS NEGRAS",7],["BOLSAS ROJAS",7]]},
-{c:"ESTADO INTERIOR DEL HABITÁCULO",tipo:"estado",items:[["Ventilador",1],["Asientos",1],["Calcomanías internas",1],["Luces internas",1],["Techo, paredes y acrílicos",1]]},
-];
-let html="";
-DATA.forEach((g,gi)=>{
-  let titulo = g.tipo==="estado" ? `${g.c} - Elige BUENO, MALO o REGULAR` : g.c;
-  html+=`<h2 class="seccion">${titulo}</h2><table><tr><th>Artículo</th><th>Debe tener (X)</th><th>Contado / Estado</th><th>Faltante / Sobrante</th><th>Estado</th></tr>`;
-  g.items.forEach((it,ii)=>{
-    if(g.tipo==="estado"){
-      html+=`<tr id="fila-${gi}-${ii}"><td style="text-align:left">${it[0]}</td><td><b>-</b></td><td><select class="estado" id="c-${gi}-${ii}" onchange="calc()"><option>BUENO</option><option>REGULAR</option><option>MALO</option></select></td><td id="f-${gi}-${ii}">-</td><td id="e-${gi}-${ii}">✅ BUENO</td></tr>`;
-    } else {
-      html+=`<tr id="fila-${gi}-${ii}"><td style="text-align:left">${it[0]}</td><td><b>${it[1]}</b></td><td><input class="cant" type="number" id="c-${gi}-${ii}" value="${it[1]}" oninput="calc()"></td><td id="f-${gi}-${ii}">✅ 0</td><td id="e-${gi}-${ii}">✅ Completo</td></tr>`;
-    }
-  });
-  html+=`</table><br>`;
-});
-document.getElementById('listas').innerHTML=html;
-function calc(){
-  let falta=0, sobra=0, total=0;
-  DATA.forEach((g,gi)=>{ g.items.forEach((it,ii)=>{
-    total++;
-    let fila=document.getElementById(`fila-${gi}-${ii}`); let est=document.getElementById(`e-${gi}-${ii}`); let fal=document.getElementById(`f-${gi}-${ii}`);
-    if(g.tipo==="estado"){
-      let v=document.getElementById(`c-${gi}-${ii}`).value;
-      if(v==="BUENO"){ fila.className="ok"; est.innerText="✅ BUENO"; fal.innerText="-"; }
-      else if(v==="REGULAR"){ fila.className="regular"; est.innerText="⚠️ REGULAR - Revisar"; fal.innerText="⚠️ REGULAR"; falta++; }
-      else { fila.className="falta"; est.innerText="❌ MALO - No cumple"; fal.innerText="❌ MALO"; falta++; }
-    } else {
-      let v=parseInt(document.getElementById(`c-${gi}-${ii}`).value)||0;
-      let dif = v - it[1];
-      if(dif===0){ fila.className="ok"; est.innerText="✅ Completo"; fal.innerText="✅ 0"; }
-      else if(dif<0){ fila.className="falta"; est.innerText=`❌ Faltan ${Math.abs(dif)}`; fal.innerText=`❌ Faltan ${Math.abs(dif)}`; falta++; }
-      else { fila.className="sobra"; est.innerText=`⚠️ Sobran ${dif}`; fal.innerText=`⚠️ Sobran ${dif}`; sobra++; }
-    }
-  });});
-  let msg = `✅ TODO COMPLETO - ${total} artículos listos`;
-  if(falta>0 || sobra>0) msg = `⚠️ TIENES ${falta} FALTANTES Y ${sobra} SOBRANTES POR REVISAR - Se guardará la novedad`;
-  document.getElementById('resumen').innerHTML = msg;
-}
-calc();
+function toast(t){let m=document.getElementById('msg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',3000)}
+async function guardarGasto(){
+let d={tipo:"GASTO",nombre:document.getElementById('g_nombre').value,cedula:document.getElementById('g_cedula').value,unidad:document.getElementById('g_unidad').value,concepto:document.getElementById('g_concepto').value,valor:document.getElementById('g_valor').value,detalle:document.getElementById('g_detalle').value};
+if(!d.nombre||!d.valor){toast("⚠️ Falta nombre y valor");return}
+try{await fetch(URL_WEBAPP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});toast("✅ Gasto guardado");document.getElementById('g_valor').value="";document.getElementById('g_detalle').value="";cargarResumen()}catch(e){toast("❌ Error")}}
 async function guardarInventario(){
-  let p=document.getElementById('inv-paramedico').value.trim();
-  if(!p){alert('Escribe tu nombre'); return;}
-  let items=[];
-  DATA.forEach((g,gi)=>{ g.items.forEach((it,ii)=>{
-    if(g.tipo==="estado"){
-      let v=document.getElementById(`c-${gi}-${ii}`).value;
-      items.push({categoria:g.c, articulo:it[0], ideal:1, contado:v});
-    } else {
-      let v=parseInt(document.getElementById(`c-${gi}-${ii}`).value)||0;
-      items.push({categoria:g.c, articulo:it[0], ideal:it[1], contado:v});
-    }
-  });});
-  document.getElementById('msgInv').innerText="⏳ Guardando...";
-  await fetch(URL_SHEETS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:"inventarioMovilDiarioHorizontal", fecha:new Date().toISOString().slice(0,10), paramedico:p, movil:document.getElementById('inv-movil').value, turno:document.getElementById('inv-turno').value, temperatura:document.getElementById('inv-temp').value, humedad:document.getElementById('inv-hum').value, novedades:document.getElementById('inv-novedades').value, items:items})});
-  document.getElementById('msgInv').innerText="✅ Inventario diario guardado";
-  alert('Guardado. Quedó en 1 sola fila horizontal.');
-}
+let d={tipo:"INVENTARIO",articulo:document.getElementById('i_articulo').value,cantidad:document.getElementById('i_cantidad').value,unidad:document.getElementById('i_unidad').value,accion:document.getElementById('i_accion').value};
+if(!d.articulo||!d.cantidad){toast("⚠️ Falta artículo y cantidad");return}
+try{await fetch(URL_WEBAPP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});toast("✅ Inventario guardado");document.getElementById('i_articulo').value="";document.getElementById('i_cantidad').value=""}catch(e){toast("❌ Error")}}
+async function cargarResumen(){
+try{let r=await fetch(URL_WEBAPP+"?accion=resumen");let j=await r.json();document.getElementById('totalHoy').textContent="$"+(j.hoy||0);document.getElementById('totalMes').textContent="$"+(j.mes||0)}catch(e){}}
+cargarResumen();
 </script>
 </body>
 </html>
