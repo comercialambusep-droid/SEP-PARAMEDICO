@@ -1,14 +1,17 @@
 {
   "name": "App Paramédicos",
   "short_name": "Paramédicos",
-  "id": "/sep-paramedico/",
- "start_url": "/sep-paramedico/",
- "scope": "/sep-paramedico/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b5cad",
-  "theme_color": "#0b5cad",
+  "background_color": "#24408E",
+  "theme_color": "#24408E",
   "icons": [
-    { "src": "https://cdn-icons-png.flaticon.com/512/2967/2967186.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "https://cdn-icons-png.flaticon.com/256/2967/2967186.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
