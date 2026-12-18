@@ -34,9 +34,12 @@ button{padding:14px;border:none;border-radius:12px;width:100%;font-weight:bold;f
 .btn-volver{background:#333;color:white;margin-bottom:12px}
 table{width:100%;border-collapse:collapse;background:white;font-size:13px}
 th,td{border:1px solid #ddd;padding:6px;text-align:center}
-input.cant{width:50px;padding:7px;text-align:center}
+input.cant{width:50px;padding:7px;text-align:center;-moz-appearance:textfield;appearance:textfield}
+input.cant::-webkit-outer-spin-button,input.cant::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 select.estado{width:110px;padding:7px}
-.btn-masmenos{width:30px !important;padding:7px 0 !important;font-size:16px;background:#24408E;color:white;border-radius:8px;box-shadow:none}
+.wrap-cant{display:flex;align-items:center;justify-content:center;gap:4px}
+.flechas{display:flex;flex-direction:column;gap:2px}
+.btn-flecha{width:28px !important;padding:2px 0 !important;font-size:11px;background:#24408E;color:white;border-radius:6px;box-shadow:none;line-height:1}
 .ok{background:#c8f7c5}.falta{background:#ffb3b3}.regular{background:#fff3a6}.sobra{background:#ffe6a6}
 .resumen{background:#fff3cd;padding:12px;border-radius:8px;font-weight:bold;text-align:center;border:1px solid #FFC107}
 h2.seccion{background:#24408E;color:white;padding:10px;border-radius:8px;font-size:15px}
@@ -116,7 +119,7 @@ DATA.forEach((g,gi)=>{
     if(g.tipo==="estado"){
       html+=`<tr id="fila-${gi}-${ii}"><td style="text-align:left">${it[0]}</td><td><b>-</b></td><td><select class="estado" id="c-${gi}-${ii}" onchange="calc()"><option>BUENO</option><option>REGULAR</option><option>MALO</option></select></td><td id="f-${gi}-${ii}">-</td><td id="e-${gi}-${ii}">✅ BUENO</td></tr>`;
     } else {
-      html+=`<tr id="fila-${gi}-${ii}"><td style="text-align:left">${it[0]}</td><td><b>${it[1]}</b></td><td><button class="btn-masmenos" onclick="cambiar(${gi},${ii},-1)">-</button><input class="cant" type="number" id="c-${gi}-${ii}" value="${it[1]}" oninput="calc()"><button class="btn-masmenos" onclick="cambiar(${gi},${ii},1)">+</button></td><td id="f-${gi}-${ii}">✅ 0</td><td id="e-${gi}-${ii}">✅ Completo</td></tr>`;
+      html+=`<tr id="fila-${gi}-${ii}"><td style="text-align:left">${it[0]}</td><td><b>${it[1]}</b></td><td><div class="wrap-cant"><input class="cant" type="number" id="c-${gi}-${ii}" value="${it[1]}" oninput="calc()"><div class="flechas"><button class="btn-flecha" onclick="cambiar(${gi},${ii},1)">▲</button><button class="btn-flecha" onclick="cambiar(${gi},${ii},-1)">▼</button></div></div></td><td id="f-${gi}-${ii}">✅ 0</td><td id="e-${gi}-${ii}">✅ Completo</td></tr>`;
     }
   });
   html+=`</table><br>`;
